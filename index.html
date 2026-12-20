@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="A beautiful offline word-cross puzzle game.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Word Cross · Premium</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="brand"><span class="brand-mark">✦</span><span>WORD <b>CROSS</b></span><small>PREMIUM</small></div>
+    <div class="top-stats"><span>🪙 <b id="coinCount">120</b></span><button class="icon-btn sound-btn" id="soundBtn" aria-label="Toggle sound">♫</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">THE DAILY BRAIN STRETCH</div>
+      <h1>Find your<br><em>word flow.</em></h1>
+      <p>Connect letters. Discover words. Keep your streak alive.</p>
+      <div class="hero-meta"><span id="difficultyChip">EASY · LEVEL 1</span><span>✦ <b id="streakCount">0</b> day streak</span></div>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-label"><span>YOUR JOURNEY</span><b id="progressText">1 / 560</b></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+    </section>
+
+    <section class="puzzle-card">
+      <div class="puzzle-head"><div><span class="mini-label">CURRENT CHALLENGE</span><h2 id="levelTitle">Level 001</h2></div><button class="pill-btn" id="hintBtn">💡 Hint <b>15</b></button></div>
+      <div class="word-board" id="wordBoard" aria-live="polite"></div>
+      <div class="wheel-area">
+        <div class="wheel-glow"></div>
+        <svg class="wheel-lines" id="wheelLines" viewBox="0 0 320 270" aria-hidden="true"></svg>
+        <div class="letter-wheel" id="letterWheel"></div>
+        <div class="selection-preview" id="selectionPreview">Swipe through letters</div>
+      </div>
+      <div class="game-actions">
+        <button class="round-action" id="shuffleBtn"><span>⤨</span><small>SHUFFLE</small></button>
+        <button class="submit-action" id="submitBtn" disabled>CHECK WORD <span>↗</span></button>
+        <button class="round-action" id="clearBtn"><span>⌫</span><small>CLEAR</small></button>
+      </div>
+      <div class="game-foot"><span>✦ Bonus words earn extra coins</span><button id="bonusBtn">BONUS WORDS <span>›</span></button></div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="daily-card"><div class="card-icon">🎁</div><div><span class="mini-label">DAILY GIFT</span><h3 id="dailyTitle">Your reward is ready</h3><p id="dailySub">Come back every day for a bigger streak.</p></div><button id="dailyBtn">CLAIM</button></article>
+      <article class="mode-card"><span class="mini-label">CHOOSE YOUR PACE</span><div class="mode-row" id="modeRow"><button class="mode active" data-mode="easy">Easy</button><button class="mode" data-mode="medium">Medium</button><button class="mode" data-mode="hard">Hard</button><button class="mode" data-mode="expert">Expert</button></div></article>
+    </section>
+  </main>
+  <footer>MADE FOR CURIOUS MINDS <span>✦</span> PLAY OFFLINE</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal" id="modalPanel">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
